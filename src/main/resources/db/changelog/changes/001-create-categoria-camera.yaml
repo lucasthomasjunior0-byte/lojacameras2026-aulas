@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-01-create-categoria-camera
+      author: lucas-loja-cameras-2026
+      comment: Cria a tabela que classifica as câmeras.
+      changes:
+        - createTable:
+            tableName: categoria_camera
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_categoria_camera
+                    nullable: false
+              - column:
+                  name: nome
+                  type: VARCHAR(120)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropTable:
+            tableName: categoria_camera
+
+  - changeSet:
+      id: 001-02-check-status-categoria-camera
+      author: lucas-loja-cameras-2026
+      comment: Restringe o status aos valores definidos no enum Java.
+      changes:
+        - sql:
+            sql: >
+              ALTER TABLE categoria_camera
+              ADD CONSTRAINT ck_categoria_camera_status
+              CHECK (status IN ('ATIVO', 'INATIVO'))
+      rollback:
+        - sql:
+            sql: >
+              ALTER TABLE categoria_camera
+              DROP CONSTRAINT ck_categoria_camera_status
