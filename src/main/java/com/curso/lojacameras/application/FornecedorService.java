@@ -18,8 +18,10 @@ public class FornecedorService {
 
     @Transactional
     public Fornecedor cadastrar(Fornecedor fornecedor) {
-        return repository.findByCnpj(fornecedor.getCnpj())
-                .orElseGet(() -> repository.save(fornecedor));
+        if (repository.existsByCnpj(fornecedor.getCnpj())) {
+            throw new RecursoDuplicadoException("CNPJ já cadastrado");
+        }
+        return repository.save(fornecedor);
     }
 
     @Transactional(readOnly = true)
@@ -32,10 +34,5 @@ public class FornecedorService {
     @Transactional(readOnly = true)
     public List<Fornecedor> listar() {
         return repository.findAll();
-    }
-
-    @Transactional(readOnly = true)
-    public boolean existeCnpj(String cnpj) {
-        return repository.existsByCnpj(cnpj);
     }
 }

@@ -1,0 +1,263 @@
+@baseUrl = http://localhost:8080
+@accessToken = cole-o-access-token-do-login
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Login
+POST {{baseUrl}}/api/autenticacao/login
+Content-Type: application/json
+
+{
+  "login": "administrador",
+  "senha": "substitua-por-uma-senha-forte"
+}
+
+### Refresh
+POST {{baseUrl}}/api/autenticacao/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "cole-o-refresh-token"
+}
+
+### Logout
+POST {{baseUrl}}/api/autenticacao/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "cole-o-refresh-token"
+}
+
+### Cadastrar categoria
+POST {{baseUrl}}/api/categorias-cameras
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "nome": "Mirrorless"
+}
+
+### Listar / pesquisar categorias
+GET {{baseUrl}}/api/categorias-cameras?nome=mirror&page=0&size=20&sort=id,asc
+
+### Buscar categoria por id
+GET {{baseUrl}}/api/categorias-cameras/1
+
+### Alterar categoria
+PUT {{baseUrl}}/api/categorias-cameras/1
+Content-Type: application/json
+
+{
+  "nome": "Câmeras mirrorless"
+}
+
+### Alterar status da categoria
+PUT {{baseUrl}}/api/categorias-cameras/1/status
+Content-Type: application/json
+
+{
+  "status": "INATIVO"
+}
+
+### Excluir categoria
+DELETE {{baseUrl}}/api/categorias-cameras/1
+
+### Cadastrar fornecedor
+POST {{baseUrl}}/api/fornecedores
+Content-Type: application/json
+
+{
+  "razaoSocial": "Sony Brasil Ltda",
+  "cnpj": "12345678000195"
+}
+
+### Listar fornecedores
+GET {{baseUrl}}/api/fornecedores
+
+### Buscar fornecedor por id
+GET {{baseUrl}}/api/fornecedores/1
+
+### Cadastrar camera
+POST {{baseUrl}}/api/cameras
+Content-Type: application/json
+
+{
+  "sku": "CAM-SONY-A7IV-02",
+  "descricao": "Sony Alpha A7 IV",
+  "saldoEstoque": 4.000,
+  "valorUnitario": 12990.00,
+  "estoqueMinimo": 1.000,
+  "categoriaId": 1
+}
+
+### Listar / pesquisar cameras
+GET {{baseUrl}}/api/cameras?descricao=sony&page=0&size=20&sort=id,asc
+
+### Buscar camera por id
+GET {{baseUrl}}/api/cameras/1
+
+### Alterar camera
+PUT {{baseUrl}}/api/cameras/1
+Content-Type: application/json
+
+{
+  "descricao": "Sony Alpha A7 IV body",
+  "valorUnitario": 13490.00,
+  "estoqueMinimo": 2.000,
+  "categoriaId": 1,
+  "fornecedorId": 1
+}
+
+### Alterar status da camera
+PUT {{baseUrl}}/api/cameras/1/status
+Content-Type: application/json
+
+{
+  "status": "INATIVO"
+}
+
+### Entrada de estoque
+POST {{baseUrl}}/api/cameras/1/estoque/entradas
+Content-Type: application/json
+
+{
+  "quantidade": 2.000
+}
+
+### Saida de estoque
+POST {{baseUrl}}/api/cameras/1/estoque/saidas
+Content-Type: application/json
+
+{
+  "quantidade": 1.000
+}
+
+### Excluir camera
+DELETE {{baseUrl}}/api/cameras/1
+
+### Cadastrar pessoa cliente
+POST {{baseUrl}}/api/pessoas
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza",
+  "email": "ana.souza@example.com",
+  "cpf": "52998224725"
+}
+
+### Cadastrar pessoa vendedor
+POST {{baseUrl}}/api/pessoas
+Content-Type: application/json
+
+{
+  "nome": "Bruno Lima",
+  "email": "bruno.lima@example.com",
+  "cpf": "39053344705"
+}
+
+### Listar / pesquisar pessoas
+GET {{baseUrl}}/api/pessoas?nome=ana&page=0&size=20
+
+### Buscar pessoa por id
+GET {{baseUrl}}/api/pessoas/1
+
+### Alterar pessoa
+PUT {{baseUrl}}/api/pessoas/1
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza Silva",
+  "email": "ana.souza@example.com",
+  "cpf": "52998224725"
+}
+
+### Alterar status da pessoa
+PUT {{baseUrl}}/api/pessoas/1/status
+Content-Type: application/json
+
+{
+  "status": "ATIVO"
+}
+
+### Cadastrar cliente
+POST {{baseUrl}}/api/clientes
+Content-Type: application/json
+
+{
+  "pessoaId": 1,
+  "telefone": "(11) 99999-0000"
+}
+
+### Listar / pesquisar clientes
+GET {{baseUrl}}/api/clientes?page=0&size=20
+
+### Buscar cliente por id
+GET {{baseUrl}}/api/clientes/1
+
+### Alterar cliente
+PUT {{baseUrl}}/api/clientes/1
+Content-Type: application/json
+
+{
+  "telefone": "(11) 98888-0000"
+}
+
+### Cadastrar colaborador
+POST {{baseUrl}}/api/colaboradores
+Content-Type: application/json
+
+{
+  "pessoaId": 2,
+  "matricula": "VEN-001",
+  "funcao": "VENDEDOR",
+  "dataAdmissao": "2026-09-29"
+}
+
+### Listar / pesquisar colaboradores
+GET {{baseUrl}}/api/colaboradores?funcao=VENDEDOR&page=0&size=20
+
+### Buscar colaborador por id
+GET {{baseUrl}}/api/colaboradores/1
+
+### Alterar colaborador
+PUT {{baseUrl}}/api/colaboradores/1
+Content-Type: application/json
+
+{
+  "matricula": "VEN-001",
+  "funcao": "GERENTE"
+}
+
+### Abrir venda
+POST {{baseUrl}}/api/vendas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "vendedorId": 1
+}
+
+### Listar / pesquisar vendas
+GET {{baseUrl}}/api/vendas?status=ABERTA&page=0&size=20
+
+### Buscar venda por id
+GET {{baseUrl}}/api/vendas/1
+
+### Adicionar item na venda
+POST {{baseUrl}}/api/vendas/1/itens
+Content-Type: application/json
+
+{
+  "cameraId": 1,
+  "quantidade": 1.000
+}
+
+### Remover item da venda
+DELETE {{baseUrl}}/api/vendas/1/itens/1
+
+### Finalizar venda
+POST {{baseUrl}}/api/vendas/1/finalizacao
+
+### Cancelar venda
+POST {{baseUrl}}/api/vendas/1/cancelamento

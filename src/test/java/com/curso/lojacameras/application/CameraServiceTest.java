@@ -41,7 +41,7 @@ class CameraServiceTest {
         CategoriaCamera categoria = categoriaRepository.save(new CategoriaCamera("DSLR"));
         Fornecedor fornecedor = fornecedorRepository.save(new Fornecedor(
                 "Canon do Brasil",
-                "11111111000191"));
+                "12345678000195"));
 
         Camera cadastrada = cameraService.cadastrar(
                 novaCamera("CAM-CANON-90D"),
@@ -54,17 +54,16 @@ class CameraServiceTest {
     }
 
     @Test
-    void deveReutilizarCameraQuandoSkuJaExiste() {
+    void deveLancarRecursoDuplicadoQuandoSkuJaExiste() {
         CategoriaCamera categoria = categoriaRepository.save(new CategoriaCamera("Action Cam"));
-        Camera primeira = cameraService.cadastrar(novaCamera("CAM-GOPRO-13"), categoria.getId(), null);
+        cameraService.cadastrar(novaCamera("CAM-GOPRO-13"), categoria.getId(), null);
 
-        Camera repetida = cameraService.cadastrar(
-                novaCamera("CAM-GOPRO-13"),
-                categoria.getId(),
-                null);
-
-        assertEquals(primeira.getId(), repetida.getId());
-        assertEquals(1, cameraRepository.findBySku("CAM-GOPRO-13").stream().count());
+        assertThrows(
+                RecursoDuplicadoException.class,
+                () -> cameraService.cadastrar(
+                        novaCamera("CAM-GOPRO-13"),
+                        categoria.getId(),
+                        null));
     }
 
     @Test

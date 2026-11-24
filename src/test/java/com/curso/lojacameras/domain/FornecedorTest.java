@@ -9,17 +9,35 @@ class FornecedorTest {
 
     @Test
     void deveCriarFornecedorAtivo() {
-        Fornecedor fornecedor = new Fornecedor("Sony Brasil Ltda", "11222333000181");
+        Fornecedor fornecedor = new Fornecedor(
+                "Distribuidora Acadêmica",
+                "12345678000195");
 
-        assertEquals("Sony Brasil Ltda", fornecedor.getRazaoSocial());
-        assertEquals("11222333000181", fornecedor.getCnpj());
+        assertEquals("Distribuidora Acadêmica", fornecedor.getRazaoSocial());
+        assertEquals("12345678000195", fornecedor.getCnpj());
         assertEquals(Status.ATIVO, fornecedor.getStatus());
     }
 
     @Test
-    void naoDeveAceitarCnpjComTamanhoInvalido() {
+    void deveRejeitarCnpjComFormatoInvalido() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> new Fornecedor("Canon do Brasil", "123"));
+                () -> new Fornecedor("Fornecedor", "12.345"));
+    }
+
+    @Test
+    void deveRejeitarRazaoSocialVazia() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new Fornecedor(" ", "12345678000195"));
+    }
+
+    @Test
+    void deveInativarFornecedor() {
+        Fornecedor fornecedor = new Fornecedor("Fornecedor", "12345678000195");
+
+        fornecedor.inativar();
+
+        assertEquals(Status.INATIVO, fornecedor.getStatus());
     }
 }

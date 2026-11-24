@@ -60,7 +60,17 @@ class PersistenciaJpaTest {
                 "SELECT COUNT(*) FROM databasechangelog",
                 Integer.class);
 
-        assertEquals(17, quantidade);
+        assertEquals(39, quantidade);
+    }
+
+    @Test
+    @Transactional
+    void bancoDeveImpedirNomeDeCategoriaDuplicadoIgnorandoMaiusculas() {
+        inserirCategoriaDiretamente("Mirrorless");
+
+        assertThrows(
+                DataIntegrityViolationException.class,
+                () -> inserirCategoriaDiretamente("MIRRORLESS"));
     }
 
     @Test

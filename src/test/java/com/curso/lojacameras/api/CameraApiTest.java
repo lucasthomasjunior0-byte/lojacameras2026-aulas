@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
-@AutoConfigureMockMvc
+@AutoConfigureMockMvc(addFilters = false)
 @ActiveProfiles("test")
 @Transactional
 class CameraApiTest {
@@ -39,7 +39,7 @@ class CameraApiTest {
         CategoriaCamera categoria = categoriaRepository.save(new CategoriaCamera("Mirrorless"));
         Fornecedor fornecedor = fornecedorRepository.save(new Fornecedor(
                 "Sony Brasil Ltda",
-                "22222222000192"));
+                "12345678000195"));
 
         String json = """
                 {
@@ -65,7 +65,7 @@ class CameraApiTest {
     }
 
     @Test
-    void deveRetornar200QuandoSkuJaExiste() throws Exception {
+    void deveRetornar409QuandoSkuJaExiste() throws Exception {
         CategoriaCamera categoria = categoriaRepository.save(new CategoriaCamera("DSLR"));
         String json = """
                 {
@@ -86,8 +86,8 @@ class CameraApiTest {
         mockMvc.perform(post("/api/cameras")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.sku").value("CAM-CANON-90D"));
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("SKU já cadastrado"));
     }
 
     @Test

@@ -52,3 +52,5 @@ GrupoProduto -> CategoriaCamera
 Produto      -> Camera
 código de barras -> SKU
 ```
+
+A partir das aulas 11-17 o tema também replica concorrência de estoque, contas de acesso, JWT, refresh token, autorização por perfil, JaCoCo, auditoria e proteção de login — sem mudar o domínio comercial da loja.

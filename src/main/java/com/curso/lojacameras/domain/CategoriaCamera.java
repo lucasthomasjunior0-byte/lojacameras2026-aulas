@@ -43,20 +43,13 @@ public class CategoriaCamera {
 
     public void adicionarCamera(Camera camera) {
         Objects.requireNonNull(camera, "Câmera é obrigatória");
-
-        boolean skuJaUtilizado = cameras.stream()
-                .anyMatch(item -> item != camera
-                        && item.getSku().equals(camera.getSku()));
-
-        if (skuJaUtilizado) {
-            throw new IllegalArgumentException("SKU já utilizado na categoria");
-        }
-
+        validarInclusao(camera);
         camera.associarA(this);
+        adicionarInternamente(camera);
+    }
 
-        if (!cameras.contains(camera)) {
-            cameras.add(camera);
-        }
+    public void alterarNome(String novoNome) {
+        this.nome = validarTextoObrigatorio(novoNome, "Nome da categoria é obrigatório");
     }
 
     public void ativar() {
@@ -81,6 +74,26 @@ public class CategoriaCamera {
 
     public List<Camera> getCameras() {
         return List.copyOf(cameras);
+    }
+
+    void validarInclusao(Camera camera) {
+        boolean skuJaUtilizado = cameras.stream()
+                .anyMatch(item -> item != camera
+                        && item.getSku().equals(camera.getSku()));
+
+        if (skuJaUtilizado) {
+            throw new IllegalArgumentException("SKU já utilizado na categoria");
+        }
+    }
+
+    void adicionarInternamente(Camera camera) {
+        if (!cameras.contains(camera)) {
+            cameras.add(camera);
+        }
+    }
+
+    void removerInternamente(Camera camera) {
+        cameras.remove(camera);
     }
 
     private static String validarTextoObrigatorio(String texto, String mensagem) {

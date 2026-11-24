@@ -32,6 +32,15 @@ class CategoriaCameraTest {
     }
 
     @Test
+    void deveAlterarNomeRemovendoEspacosExternos() {
+        CategoriaCamera categoria = new CategoriaCamera("Mirrorless");
+
+        categoria.alterarNome("  Câmeras mirrorless  ");
+
+        assertEquals("Câmeras mirrorless", categoria.getNome());
+    }
+
+    @Test
     void deveAssociarCameraACategoria() {
         CategoriaCamera categoria = new CategoriaCamera("Cinema");
         Camera camera = new Camera(
